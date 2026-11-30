@@ -1,0 +1,5 @@
+{
+  "scheme": "ed25519",
+  "publicKey": "7a567cecb5ab4b57e6af72279e2c7bf8b9a2e7bcf0b34488551e42dfb069c586",
+  "note": "Owner instruction-signing key for QDay Treasurer task envelopes. Public - safe to commit."
+}

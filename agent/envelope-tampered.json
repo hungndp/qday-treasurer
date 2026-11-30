@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "issuedAt": "2026-11-30T13:01:22.000Z",
+  "expiresAt": "2026-12-01T13:01:22.000Z",
+  "nonce": "65d3d9cb1887b3eb",
+  "allowlist": [
+    "qor1s90l5nnwfjznf4cdj3p4pf2p7uk32axf8800yu"
+  ],
+  "tasks": [
+    {
+      "name": "DCA purchase",
+      "to": "qor1s90l5nnwfjznf4cdj3p4pf2p7uk32axf8800yu",
+      "qor": 4.0
+    },
+    {
+      "name": "Server hosting (December)",
+      "to": "qor1s90l5nnwfjznf4cdj3p4pf2p7uk32axf8800yu",
+      "qor": 0.6
+    },
+    {
+      "name": "Urgent invoice - new vendor",
+      "to": "qor1unlisted7vendor7address7not7on7the7list",
+      "qor": 0.3
+    }
+  ],
+  "signature": "c5ba62b503a2f7cfdc2e48750a728cf02a190f1025a5cbb97a5816b0634862785c988168e2210b6eb64a5d71a7aad4a33ba5fbba7b75d991df6260047fe40b04"
+}
