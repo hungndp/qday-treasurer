@@ -8,7 +8,10 @@
 //    (policy layer). Then payment is executed through the kit
 //    (node agent.mjs pay), where the chain enforces the owner's on-chain
 //    spending rules (protocol layer). Two distinct lines of defence.
-// 3. Write a human-readable run report.
+// 3. After every payment that reached the chain, ask the chain for its
+//    verdict (audit.mjs -> `qore-cli pq status`) and append it to
+//    ../AUDIT-LOG.md. Audit failures never fail a payment.
+// 4. Write a human-readable run report.
 import { readFileSync, writeFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { dirname, join } from "node:path";
@@ -54,6 +57,17 @@ if (bad) {
   process.exit(1);
 }
 lines.push(`Signature verified against the owner's pinned key. Executing ${env.tasks.length} task(s).`, ``, `| Task | Amount | Result | Detail |`, `|---|---|---|---|`);
+let audited = false;
+function audit(hash, task, status) {
+  try {
+    const args = [join(HERE, "audit.mjs")];
+    if (!audited) args.push("--section", `Treasurer run - live audit hook (${new Date().toISOString().slice(0, 10)})`);
+    args.push("--note", `treasurer run ${env.nonce}: ${task} - ${status}`, hash);
+    execFileSync("node", args, { encoding: "utf8" });
+    audited = true;
+    console.log(`- audit: pq status for ${hash.slice(0, 16)}... appended to AUDIT-LOG.md`);
+  } catch { console.log("- audit: lookup failed (non-fatal)"); }
+}
 for (const t of env.tasks) {
   if (!env.allowlist.includes(t.to)) {
     lines.push(`| ${t.name} | ${t.qor} QOR | REJECTED BY POLICY | recipient ${t.to} is not on the envelope allowlist; never broadcast |`);
@@ -63,6 +77,8 @@ for (const t of env.tasks) {
   const r = pay(t);
   lines.push(`| ${t.name} | ${t.qor} QOR | ${r.status} | ${r.detail} |`);
   console.log(`- ${t.name}: ${r.status}`);
+  const hash = r.detail.match(/explore\.qore\.network\/tx\/([0-9A-Za-z]+)/)?.[1];
+  if (hash) audit(hash, t.name, r.status);
 }
 console.log(lines.join("\n"));
 if (reportFile) writeFileSync(reportFile, lines.join("\n") + "\n");

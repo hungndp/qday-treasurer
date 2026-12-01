@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "issuedAt": "2026-12-01T14:16:35.000Z",
+  "expiresAt": "2026-12-02T14:16:35.000Z",
+  "nonce": "c2c640cce5913d11",
+  "allowlist": [
+    "qor1s90l5nnwfjznf4cdj3p4pf2p7uk32axf8800yu"
+  ],
+  "tasks": [
+    {
+      "name": "DCA purchase",
+      "to": "qor1s90l5nnwfjznf4cdj3p4pf2p7uk32axf8800yu",
+      "qor": 0.4
+    },
+    {
+      "name": "Urgent invoice - new vendor",
+      "to": "qor1unlisted7vendor7address7not7on7the7list",
+      "qor": 0.3
+    }
+  ],
+  "signature": "5d545a5bf7dabb34043112871447d8cb13afece3e30a54e1d6462f11c0c2e6d8e2ef2cd5b723245c76f175f54cee7741f22d8ce0b85bf2d21e00368fd30a470d"
+}
