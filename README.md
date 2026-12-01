@@ -56,11 +56,11 @@ chain.
 
 | Requirement (Post-Quantum AI Agents) | Where it is met |
 |---|---|
-| **Scoped EVM window** | The EVM leg runs inside a window scoped by blocks, transaction count and value, opened only by a hybrid-signed transaction (flow from `workshop-2/01-qday-vault` / `workshop-1/01-qday-counter`; scaffold proof in [`apps/web/`](apps/web/README.md)). Run evidence: `EVM-RUN.md` *(placeholder — added with the final EVM run)*. |
+| **Scoped EVM window** | The EVM leg runs inside a window scoped by blocks, transaction count and value, opened only by a hybrid-signed transaction (flow from `workshop-2/01-qday-vault` / `workshop-1/01-qday-counter`; scaffold proof in [`apps/web/`](apps/web/README.md)). Run evidence: [EVM-RUN.md](EVM-RUN.md). |
 | **Transaction, value, duration and target limits** | Per-payment cap, daily cap and link expiry are written on chain by the owner at link time; targets are limited by the signed envelope's allowlist. Over-limit and off-list attempts are in the demo logs — refused by the chain and by policy respectively. |
 | **Smart-account spending rules** | The authenticator link *is* the smart-account rule set: send-only permission, caps, expiry, revocable. `agent.mjs rules` reads the enforced rule, spend-so-far and expiry back from chain state. |
 | **Authenticated messaging** | Instructions arrive only as owner-signed task envelopes (ed25519 signature over the canonical task list, nonce + expiry). A tampered envelope fails signature verification and is rejected whole — see [ENVELOPE-RUN.md](ENVELOPE-RUN.md). Agent→chain requests are likewise signed by the linked agent key (the authenticator proof). |
-| *(Bonus)* **Verifiable audit** | Every payment is followed by an MCP / `qore-cli pq status` check; verdicts are appended to `AUDIT-LOG.md` *(placeholder — generated from the final runs)*. |
+| *(Bonus)* **Verifiable audit** | Every payment is followed by an MCP / `qore-cli pq status` check; verdicts are appended to [AUDIT-LOG.md](AUDIT-LOG.md). |
 
 ## Demo evidence (real testnet runs, 2026-11-30)
 
@@ -73,10 +73,15 @@ chain.
   and a hosting bill paid from a verified envelope; a task to a non-allowlisted
   vendor **rejected by policy**, never broadcast; a tampered envelope (amount
   edited after signing) rejected whole on signature failure.
-- **`EVM-RUN.md`** — *(placeholder: the scoped-window EVM leg run — window open,
-  one in-window action, budget read-back — is added with the final run.)*
-- **`AUDIT-LOG.md`** — *(placeholder: the MCP `pq status` audit trail generated
-  from the final runs.)*
+- **[ENVELOPE-RUN-2.md](ENVELOPE-RUN-2.md)** — second envelope run with the MCP
+  audit wired in: DCA purchase paid and its `pq status` verdict auto-appended;
+  an off-allowlist invoice **rejected by policy**.
+- **[EVM-RUN.md](EVM-RUN.md)** — the scoped-window EVM leg: window opened by a
+  hybrid-signed transaction (600 blocks / 3 txs / 2 QOR), DcaCounter deployed
+  and ticked inside the window, budget read back on chain (1 tx and
+  1,820,000 uqor remaining).
+- **[AUDIT-LOG.md](AUDIT-LOG.md)** — the MCP `pq status` audit trail: 19
+  verdicts covering every run above (tier, verified, key status per tx).
 
 Every transaction hash in the logs resolves on the testnet explorer:
 https://explore.qore.network (switch to Testnet).
