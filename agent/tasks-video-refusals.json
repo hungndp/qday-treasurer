@@ -1,0 +1,1 @@
+{"allowlist":["qor1s90l5nnwfjznf4cdj3p4pf2p7uk32axf8800yu"],"tasks":[{"name":"Over-limit invoice","qor":5,"to":"qor1s90l5nnwfjznf4cdj3p4pf2p7uk32axf8800yu"},{"name":"Payment to unlisted vendor","qor":0.3,"to":"qor1unlisted7vendor7address7not7on7the7list"}],"validHours":24}

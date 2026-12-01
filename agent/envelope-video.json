@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "issuedAt": "2026-12-01T14:20:48.000Z",
+  "expiresAt": "2026-12-02T14:20:48.000Z",
+  "nonce": "457a5e1e713dd5b1",
+  "allowlist": [
+    "qor1s90l5nnwfjznf4cdj3p4pf2p7uk32axf8800yu"
+  ],
+  "tasks": [
+    {
+      "name": "DCA purchase",
+      "to": "qor1s90l5nnwfjznf4cdj3p4pf2p7uk32axf8800yu",
+      "qor": 0.4
+    },
+    {
+      "name": "Server hosting (December)",
+      "to": "qor1s90l5nnwfjznf4cdj3p4pf2p7uk32axf8800yu",
+      "qor": 0.6
+    }
+  ],
+  "signature": "636c25c8799da95bc2e7edbcafefdc32c1e03bc63a8e41445e5ce1d1e75f6e1d78d2ba000b63979b03f38aa3d4358db994e1dd8f3dff04801bbe4e6b0c99a40b"
+}

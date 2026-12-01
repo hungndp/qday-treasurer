@@ -54,3 +54,19 @@ verifiable by anyone.
 
 Machine-readable run record: `agent/evm-run-result.json`.
 Contract: `contracts/DcaCounter.sol` (compiled artifact `contracts/DcaCounter.json`).
+
+## Second run — recorded for the demo video (2026-12-01 ~21:21 Bangkok)
+
+The leg was run end-to-end a second time while recording `demo.mp4`, with
+identical parameters and outcome:
+
+- Window open tx `8841C94A376686401873DF33E236C98B1C8EB95B877923FB29AB38E5215AA34C`
+  — `pqc_hybrid_verify: verified`; 600 blocks / 3 txs / 2,000,000 uqor.
+- DcaCounter deployed: tx `0xe44fcf1568b8618f9f873260837b4d881b0034532daa322dcacc75e3c843c43d`,
+  contract `0x15886022be08578de70dcd80711d7e6b5528ee25`.
+- Agent tick `recordDca(400000)`: tx `0x63d16008d2a0d43b9cbef5581084a644826936620a7afa0a120aec7b8fb955c9`,
+  ticks 0 → 1, totalUqor 400,000.
+- Window read-back: 1 tx and 1,820,000 uqor remaining (same 180,000 uqor
+  reservation pattern as the first run).
+
+`agent/evm-run-result.json` now holds this second run's record.

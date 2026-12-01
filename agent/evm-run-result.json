@@ -1,12 +1,12 @@
 {
-  "startedAt": "2026-12-01T14:14:07.840Z",
+  "startedAt": "2026-12-01T14:21:23.739Z",
   "ownerCosmos": "qor1vm6rj0r95c3udqj7sl6ccvjgd5px4mhhp96tnj",
   "ownerEvm": "0x66F4393c65a623c6825E87f58c32486d026aEeF7",
   "windowBefore": {
-    "found": false,
-    "live": false
+    "found": true,
+    "live": true
   },
-  "windowOpenTx": "49CA26DE02775D1482B75495E721B7E669FF7A2564842FECF3F2E4DDE6CBA180",
+  "windowOpenTx": "8841C94A376686401873DF33E236C98B1C8EB95B877923FB29AB38E5215AA34C",
   "windowOpenHybridVerified": true,
   "windowParams": {
     "blocks": "600",
@@ -17,17 +17,17 @@
     "remainingBlocks": "599",
     "remainingTxs": "3",
     "remainingValueUqor": "2000000",
-    "expiryHeight": "11092269"
+    "expiryHeight": "11092568"
   },
-  "evmBalanceBeforeWei": "91040000000000000000",
-  "deployTx": "0xda5d5b8a8fc600b63ef7367f1aadd1a9de5a0da27c6b86b971a3103bc6c6d761",
-  "contract": "0xff6796eee9fb72be4083dd242e9bd84231f1a051",
+  "evmBalanceBeforeWei": "89354616420000000000",
+  "deployTx": "0xe44fcf1568b8618f9f873260837b4d881b0034532daa322dcacc75e3c843c43d",
+  "contract": "0x15886022be08578de70dcd80711d7e6b5528ee25",
   "ticksBefore": "0",
-  "dcaTx": "0xb79fc34a6d4d36221f315215c88e3ae9e633beef0a12a0e11ed5be0ae1c6a14a",
-  "dcaBlock": "11091673",
+  "dcaTx": "0x63d16008d2a0d43b9cbef5581084a644826936620a7afa0a120aec7b8fb955c9",
+  "dcaBlock": "11091972",
   "ticksAfter": "1",
   "totalUqorAfter": "400000",
-  "evmBalanceAfterWei": "90994616420000000000",
+  "evmBalanceAfterWei": "89309232840000000000",
   "windowFinal": {
     "remainingBlocks": "596",
     "remainingTxs": "1",
@@ -35,5 +35,5 @@
     "usedTxs": "2",
     "usedValueUqor": "180000"
   },
-  "finishedAt": "2026-12-01T14:14:18.315Z"
+  "finishedAt": "2026-12-01T14:21:33.212Z"
 }

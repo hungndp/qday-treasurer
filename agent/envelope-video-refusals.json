@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "issuedAt": "2026-12-01T14:21:11.000Z",
+  "expiresAt": "2026-12-02T14:21:11.000Z",
+  "nonce": "f52d910e51ac66da",
+  "allowlist": [
+    "qor1s90l5nnwfjznf4cdj3p4pf2p7uk32axf8800yu"
+  ],
+  "tasks": [
+    {
+      "name": "Over-limit invoice",
+      "to": "qor1s90l5nnwfjznf4cdj3p4pf2p7uk32axf8800yu",
+      "qor": 5
+    },
+    {
+      "name": "Payment to unlisted vendor",
+      "to": "qor1unlisted7vendor7address7not7on7the7list",
+      "qor": 0.3
+    }
+  ],
+  "signature": "9fad0c055a03ab66df118d5bb7a4ff0bd8a2a759adf828eaec19feb37cc82b31607654da6dbcfb58c3498c898d9c19a9a996737427881945a4a3ca2ce3b7f303"
+}

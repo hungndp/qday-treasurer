@@ -80,3 +80,16 @@ How to read the tiers:
 | Target | Kind | Tier / key status | Signature verified | Detail |
 |---|---|---|---|---|
 | `EACF613692454FF8A3FAE347DF094AFB9215D5839B50969A293D98F7D0063C9C` | transaction | pqc | true | height 11091772 - treasurer run c2c640cce5913d11: DCA purchase - PAID |
+
+## Treasurer run - live audit hook (2026-12-01)
+
+| Target | Kind | Tier / key status | Signature verified | Detail |
+|---|---|---|---|---|
+| `4EF882F91FFA3ABE90D480E0D3AEE0AD27F42AEAF3AC219D64A615C4960DA1C7` | transaction | pqc | true | height 11091945 - treasurer run 457a5e1e713dd5b1: DCA purchase - PAID |
+| `07961A2A542C5C6C15B4177DEAEBCE22267320E47260853E28A0F783D896DADF` | transaction | pqc | true | height 11091951 - treasurer run 457a5e1e713dd5b1: Server hosting (December) - PAID |
+
+## Treasurer run - live audit hook (2026-12-01)
+
+| Target | Kind | Tier / key status | Signature verified | Detail |
+|---|---|---|---|---|
+| `8685BFF7806C61E096B320A19B3332140E280EC553CE66F622DE8BD737C619C8` | transaction | pqc | true | height 11091960 - treasurer run f52d910e51ac66da: Over-limit invoice - REFUSED |
