@@ -1,66 +1,171 @@
 # QDay Treasurer
 
-An autonomous treasury agent for **QoreChain** whose spending limits are enforced by
-the chain itself — not by the agent's code.
+![QDay Treasurer](featured.png)
+
+**An autonomous treasury agent on QoreChain whose spending limits are enforced by
+the chain itself — not by the agent's code.**
 
 Built for **Build Before Q-Day** (QoreChain Developer Fest), category
-**Post-Quantum AI Agents**, level Advanced / Track A.
+**Post-Quantum AI Agents**, level Advanced / Track A. All activity runs on the
+QoreChain Diana testnet; test QOR has no value.
 
-> Q-Day is the day a quantum computer breaks classical ECDSA keys. QDay Treasurer is a
-> bill-paying / DCA agent designed to survive it: its owner holds a hybrid
-> secp256k1 + ML-DSA-87 (FIPS 204) account, and the agent can only ever spend inside
-> rules written on chain — per-payment cap, daily cap, expiry, allowlisted targets —
-> under a key the owner can revoke with one transaction.
+## Threat model
 
-## What it does
+Q-Day is the day a cryptographically relevant quantum computer breaks classical
+ECDSA/secp256k1 keys. Any agent that holds a classical key — or whose limits live
+in its own code — is fully drained the moment that key leaks or the code is
+tampered with. QDay Treasurer is designed to survive exactly that:
 
-- **Owner-signed task envelopes.** Work reaches the agent only as a signed message
-  (authenticated messaging). Unsigned or tampered instructions are rejected.
-- **Chain-enforced limits.** The agent's ed25519 key is linked to the owner's account
-  as an on-chain authenticator: send-only, per-transaction cap, daily cap, expiry.
-  The agent code contains no limit checks — over-limit payments are refused by the chain.
-- **Scoped EVM window.** For its EVM leg the agent acts inside a short, budgeted
-  authorisation window (blocks / tx count / value) that only a hybrid-signed
-  transaction can open. A leaked classical key cannot open one.
-- **Self-audit.** After every action the agent asks the chain (via `@qorechain/mcp` /
-  `qore-cli`) how the transaction was protected and appends the verdict
-  (`tier: pqc`, `verified: true`) to an audit log.
-- **Instant revoke.** One owner transaction unbinds the agent key; every later
-  payment is refused by the chain.
+- The owner's account is **hybrid**: secp256k1 **and** ML-DSA-87 (FIPS 204). The
+  chain verifies both signatures (`pqc_hybrid_verify: verified`).
+- The agent never holds owner funds. It acts through an **on-chain authenticator
+  link** with send-only permission, a per-payment cap, a daily cap and an expiry.
+  A leaked agent key can spend at most the remaining capped budget, only until
+  expiry, and the owner can **revoke it with one transaction**.
+- A leaked *classical* owner key still cannot open an **EVM authorisation
+  window** — opening one requires the hybrid signature.
+- Work orders reach the agent only as **owner-signed task envelopes**; unsigned
+  or tampered instructions are rejected before anything is broadcast.
+
+The agent's code deliberately contains **no limit checks**. Every refusal in the
+demo logs below was issued by the chain against the rules the owner wrote on
+chain.
+
+## How it works
+
+1. **Owner links the agent** (`agent.mjs link`) — the agent's ed25519 key becomes
+   an on-chain authenticator of the owner account, with the spending rules above.
+2. **Owner signs a task envelope** (`envelope.mjs sign`) — a JSON task list
+   (bills, a scheduled DCA) plus an allowlist of recipient addresses, signed with
+   the owner's envelope key, with issue/expiry times and a nonce.
+3. **Agent executes** (`treasurer.mjs run`) — it verifies the envelope
+   signature, expiry and allowlist, then pays each task through the linked agent
+   key. Non-allowlisted targets are rejected by policy and never broadcast;
+   over-limit payments are broadcast and **refused by the chain**.
+4. **Agent self-audits** — after each payment it asks the chain, via the
+   `@qorechain/mcp` tools / `qore-cli pq status`, how the transaction was
+   protected, and appends the verdict (`tier: pqc`, `verified: true`) to the
+   audit log.
+5. **EVM leg** — inside a **scoped EVM authorisation window** (blocks / tx count
+   / value cap, opened by a hybrid-signed transaction) the agent performs its
+   EVM action; the window's remaining budget is read back on chain.
+6. **Owner revokes** (`agent.mjs revoke`) — one transaction unbinds the agent
+   key; every later payment is refused by the chain.
+
+## Category requirements — how this entry meets them
+
+| Requirement (Post-Quantum AI Agents) | Where it is met |
+|---|---|
+| **Scoped EVM window** | The EVM leg runs inside a window scoped by blocks, transaction count and value, opened only by a hybrid-signed transaction (flow from `workshop-2/01-qday-vault` / `workshop-1/01-qday-counter`; scaffold proof in [`apps/web/`](apps/web/README.md)). Run evidence: `EVM-RUN.md` *(placeholder — added with the final EVM run)*. |
+| **Transaction, value, duration and target limits** | Per-payment cap, daily cap and link expiry are written on chain by the owner at link time; targets are limited by the signed envelope's allowlist. Over-limit and off-list attempts are in the demo logs — refused by the chain and by policy respectively. |
+| **Smart-account spending rules** | The authenticator link *is* the smart-account rule set: send-only permission, caps, expiry, revocable. `agent.mjs rules` reads the enforced rule, spend-so-far and expiry back from chain state. |
+| **Authenticated messaging** | Instructions arrive only as owner-signed task envelopes (ed25519 signature over the canonical task list, nonce + expiry). A tampered envelope fails signature verification and is rejected whole — see [ENVELOPE-RUN.md](ENVELOPE-RUN.md). Agent→chain requests are likewise signed by the linked agent key (the authenticator proof). |
+| *(Bonus)* **Verifiable audit** | Every payment is followed by an MCP / `qore-cli pq status` check; verdicts are appended to `AUDIT-LOG.md` *(placeholder — generated from the final runs)*. |
+
+## Demo evidence (real testnet runs, 2026-11-30)
+
+- **[DEMO-LOG.md](DEMO-LOG.md)** — stock agent run end-to-end: PQ key
+  registrations, agent linked (per-tx 1 QOR / daily 3 QOR / 24 h), 3 bills paid
+  and hybrid-verified, a 5 QOR invoice **refused by the chain** (per-tx cap), a
+  further bill **refused by the chain** (daily cap), owner revoke, and a
+  post-revoke payment refused ("linked key is unbound or revoked").
+- **[ENVELOPE-RUN.md](ENVELOPE-RUN.md)** — signed task-envelope run: DCA purchase
+  and a hosting bill paid from a verified envelope; a task to a non-allowlisted
+  vendor **rejected by policy**, never broadcast; a tampered envelope (amount
+  edited after signing) rejected whole on signature failure.
+- **`EVM-RUN.md`** — *(placeholder: the scoped-window EVM leg run — window open,
+  one in-window action, budget read-back — is added with the final run.)*
+- **`AUDIT-LOG.md`** — *(placeholder: the MCP `pq status` audit trail generated
+  from the final runs.)*
+
+Every transaction hash in the logs resolves on the testnet explorer:
+https://explore.qore.network (switch to Testnet).
 
 ## Layout
 
-- `agent/` — the agent (Node.js, `@qorechain/sdk`), extended from the QoreChain
-  workshop kit (see Credits).
-- `apps/web/` — a `create-qorechain-dapp` generated app (kit-usage proof), wired to
-  the same window flow. *(scaffolded during the build)*
-- `AI_USAGE.md` — how AI was used to build this project (Best AI-Native Build award).
-
-## Testnet
-
-QoreChain Diana testnet — Cosmos chain id `qorechain-diana`, EVM chain id `9800`.
-REST `https://api-testnet.qore.host` · EVM JSON-RPC `https://evm-testnet.qore.host` ·
-Explorer https://explore.qore.network (switch to Testnet). Test QOR has no value.
-
-### Testnet addresses this project uses
-
-- Registrant (QoreX, from the fest registration): `qor1z4lufwq3xwchltvcfg2rhn3gkvef5agp0c6075` / `0x157fc4b81133b17fad984a143bce28b3329a7501`
-- Agent owner / agent / gas / deploy addresses: *(added from the build runs and on the project page)*
+- `agent/` — the agent (Node.js, `@qorechain/sdk`): `agent.mjs` (authenticator
+  kit), `envelope.mjs` (owner-side envelope signing), `treasurer.mjs`
+  (agent-side envelope verification + execution + run report).
+- `apps/web/` — a genuine `create-qorechain-dapp` generated app (kit-usage
+  proof), lightly branded; its window flow is the same one the agent's EVM leg
+  uses. See [apps/web/README.md](apps/web/README.md).
+- `DEMO-LOG.md`, `ENVELOPE-RUN.md` — evidence from the live runs above.
+- `AI_USAGE.md` — how AI was used to build this project (Best AI-Native Build).
 
 ## Run it
 
-See `agent/` — `node agent.mjs init`, `owner-init`, `register`, `link`, `run`, `revoke`.
-Full walkthrough lands with the build.
+Throwaway testnet accounts live outside the repo (`~/.config/qday/`, mode 600).
+Never commit keys or `.env` files.
+
+```sh
+cd agent && npm install
+
+# 1. Create accounts and register the post-quantum keys (once each)
+node agent.mjs init            # agent keypair (ed25519, holds nothing)
+node agent.mjs owner-init      # owner + gas wallet
+node agent.mjs whoami          # addresses of owner, agent and gas wallet
+node agent.mjs register owner  # register the owner's ML-DSA-87 key
+node agent.mjs register gas    # register the gas wallet's ML-DSA-87 key
+
+# 2. Owner links the agent with on-chain spending rules
+node agent.mjs link 1 3 24     # per-tx 1 QOR, daily 3 QOR, expires in 24 h
+node agent.mjs rules           # read the enforced rules back from chain state
+
+# 3a. Stock bill run
+node agent.mjs run bills.json
+node agent.mjs pay <to> <QOR> [memo]   # or a single payment
+
+# 3b. Signed task-envelope run (owner signs, agent verifies + executes)
+node envelope.mjs init                       # once: owner envelope key
+node envelope.mjs sign tasks.json envelope.json
+node treasurer.mjs run envelope.json REPORT.md
+
+# 4. Owner revokes the agent — all later payments are refused by the chain
+node agent.mjs revoke
+node agent.mjs balance
+```
+
+## Testnet
+
+QoreChain Diana — Cosmos chain id `qorechain-diana`, EVM chain id `9800`.
+REST `https://api-testnet.qore.host` · RPC `https://rpc-testnet.qore.host` ·
+EVM JSON-RPC `https://evm-testnet.qore.host` · Explorer
+https://explore.qore.network (switch to Testnet).
+
+### Testnet addresses this project uses
+
+Registrant (from the fest registration, held in QoreX on the entrant's device —
+the build never touches these keys):
+
+- Native: `qor1z4lufwq3xwchltvcfg2rhn3gkvef5agp0c6075`
+- EVM: `0x157fc4b81133b17fad984a143bce28b3329a7501`
+
+Build accounts (throwaway testnet accounts created locally for this project;
+keys stay in `~/.config/qday/` on the build machine, never in this repo):
+
+- Owner: `qor1vm6rj0r95c3udqj7sl6ccvjgd5px4mhhp96tnj`
+- Gas wallet: `qor1vtyxpjglzjezcckm85fg35qg5p8nr98k0puh69`
+- Agent key: ed25519 public key `ab1ded40497a73bd…` (holds no funds)
 
 ## Credits
 
-This project builds on the official QoreChain **Build Before Q-Day** workshop kits
-(Apache-2.0), https://github.com/qorechain/build-before-qday — in particular
-`workshop-2/02-pq-agent` (authenticator-limited agent), `workshop-2/03-mcp`
-(read-only chain questions) and the scoped-window flow from `workshop-2/01-qday-vault`
-/ `workshop-1/01-qday-counter`. The task-envelope protocol, agent loop, EVM-leg
-wiring, audit reporting, docs and demo are original work for this fest.
+This project builds on the official QoreChain **Build Before Q-Day** workshop
+kits, released under **Apache-2.0** —
+https://github.com/qorechain/build-before-qday:
+
+- **`workshop-2/02-pq-agent`** — primary base: the authenticator-linked agent
+  (owner / agent / gas roles, chain-enforced spending rules, `pay` / `run` /
+  `rules` / `revoke`).
+- **`workshop-2/03-mcp`** — audit layer: the `@qorechain/mcp` server and
+  `qore-cli pq status` the agent uses to verify its own transactions.
+- **`workshop-2/01-qday-vault`** and **`workshop-1/01-qday-counter`** — the
+  scoped EVM window flow and the `create-qorechain-dapp` scaffold reproduced in
+  `apps/web/`.
+
+Original work for this fest: the task-envelope protocol (signed instructions,
+allowlist policy, tamper rejection), the treasurer agent loop and run reports,
+the EVM-leg wiring, the demo scenario, documentation and `AI_USAGE.md`.
 
 ## Licence
 
-MIT — see `LICENSE`.
+MIT — see [LICENSE](LICENSE).
