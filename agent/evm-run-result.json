@@ -1,0 +1,39 @@
+{
+  "startedAt": "2026-12-01T14:14:07.840Z",
+  "ownerCosmos": "qor1vm6rj0r95c3udqj7sl6ccvjgd5px4mhhp96tnj",
+  "ownerEvm": "0x66F4393c65a623c6825E87f58c32486d026aEeF7",
+  "windowBefore": {
+    "found": false,
+    "live": false
+  },
+  "windowOpenTx": "49CA26DE02775D1482B75495E721B7E669FF7A2564842FECF3F2E4DDE6CBA180",
+  "windowOpenHybridVerified": true,
+  "windowParams": {
+    "blocks": "600",
+    "maxTxs": "3",
+    "maxValueUqor": "2000000"
+  },
+  "windowAfterOpen": {
+    "remainingBlocks": "599",
+    "remainingTxs": "3",
+    "remainingValueUqor": "2000000",
+    "expiryHeight": "11092269"
+  },
+  "evmBalanceBeforeWei": "91040000000000000000",
+  "deployTx": "0xda5d5b8a8fc600b63ef7367f1aadd1a9de5a0da27c6b86b971a3103bc6c6d761",
+  "contract": "0xff6796eee9fb72be4083dd242e9bd84231f1a051",
+  "ticksBefore": "0",
+  "dcaTx": "0xb79fc34a6d4d36221f315215c88e3ae9e633beef0a12a0e11ed5be0ae1c6a14a",
+  "dcaBlock": "11091673",
+  "ticksAfter": "1",
+  "totalUqorAfter": "400000",
+  "evmBalanceAfterWei": "90994616420000000000",
+  "windowFinal": {
+    "remainingBlocks": "596",
+    "remainingTxs": "1",
+    "remainingValueUqor": "1820000",
+    "usedTxs": "2",
+    "usedValueUqor": "180000"
+  },
+  "finishedAt": "2026-12-01T14:14:18.315Z"
+}

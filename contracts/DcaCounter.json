@@ -1,0 +1,97 @@
+{
+  "contractName": "DcaCounter",
+  "solc": "0.8.30+commit.73712a01.Emscripten.clang",
+  "abi": [
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "uint256",
+          "name": "tick",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "amountUqor",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "totalUqor",
+          "type": "uint256"
+        }
+      ],
+      "name": "DcaTick",
+      "type": "event"
+    },
+    {
+      "inputs": [],
+      "name": "lastAmountUqor",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "lastTickBlock",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "amountUqor",
+          "type": "uint256"
+        }
+      ],
+      "name": "recordDca",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "ticks",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "totalUqor",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    }
+  ],
+  "bytecode": "0x6080604052348015600e575f5ffd5b506102c98061001c5f395ff3fe608060405234801561000f575f5ffd5b5060043610610055575f3560e01c8063197cd042146100595780632cfffaf614610075578063472376d8146100935780636e28cd78146100b157806372ebaa45146100cf575b5f5ffd5b610073600480360381019061006e91906101b9565b6100ed565b005b61007d61016b565b60405161008a91906101f3565b60405180910390f35b61009b610170565b6040516100a891906101f3565b60405180910390f35b6100b9610176565b6040516100c691906101f3565b60405180910390f35b6100d761017c565b6040516100e491906101f3565b60405180910390f35b60015f5f8282546100fe9190610239565b925050819055508060015f8282546101169190610239565b9250508190555080600281905550436003819055505f547fd66e15229339bb8d407f47dfe40f6a502d83413b3e6061d043ee91e5540d8d278260015460405161016092919061026c565b60405180910390a250565b5f5481565b60015481565b60035481565b60025481565b5f5ffd5b5f819050919050565b61019881610186565b81146101a2575f5ffd5b50565b5f813590506101b38161018f565b92915050565b5f602082840312156101ce576101cd610182565b5b5f6101db848285016101a5565b91505092915050565b6101ed81610186565b82525050565b5f6020820190506102065f8301846101e4565b92915050565b7f4e487b71000000000000000000000000000000000000000000000000000000005f52601160045260245ffd5b5f61024382610186565b915061024e83610186565b92508282019050808211156102665761026561020c565b5b92915050565b5f60408201905061027f5f8301856101e4565b61028c60208301846101e4565b939250505056fea26469706673582212209e5c2c4778fcf47b15a4527252ccad82bc1aeddd4316230a19922ecf8d4a546364736f6c634300081e0033"
+}
